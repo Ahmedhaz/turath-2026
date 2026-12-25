@@ -45,7 +45,11 @@
 .tr-marks a{flex:1;min-width:0;display:flex;flex-direction:column;text-decoration:none;color:var(--ink);font-family:var(--read);line-height:1.8}
 .tr-marks .linkish{color:var(--ink-2);border-color:var(--line);font-family:var(--ui)}
 .tr-st{margin-inline-start:.6rem;color:var(--gold);font:500 .78rem var(--ui);white-space:nowrap}.tr-st.done{color:var(--accent)}
+.tr-ep{margin:0 0 2.2rem;padding:0 0 1.2rem;border-bottom:1px solid var(--line);font-family:var(--ui)}
+.tr-ep h2{margin:0;font:600 1.05rem var(--ui);color:var(--ink)}
+.tr-ep p{margin:.3rem 0 .8rem;color:var(--ink-2);font-size:.9rem;line-height:1.8}
+.tr-ep audio{display:block;width:100%}
 .tr-mark:focus-visible,.tr-pill button:focus-visible,.tr-sel button:focus-visible,.tr-share:focus-visible,.tr-dlg button:focus-visible,.tr-shelf a:focus-visible,.tr-shelf button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 @media(max-width:560px){.tr-mark{justify-content:center;width:46px;height:46px;padding:0}.tr-mark .tr-lb{display:none}.prose .tr-marked::before{inset-inline-start:-.7rem}}
 @media(prefers-reduced-motion:reduce){.tr-toast{transition:none}.prose .tr-flash{animation:none}}
-@media print{.tr-dock,.tr-pill,.tr-sel,.tr-share,.tr-toast{display:none!important}}
+@media print{.tr-ep,.tr-dock,.tr-pill,.tr-sel,.tr-share,.tr-toast{display:none!important}}

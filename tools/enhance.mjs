@@ -13,6 +13,10 @@ const SITE = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const LIVE = 'https://ahmedhaz.github.io/turath-2026/';
 const CHECK = process.argv.includes('--check');
 const SKIP = new Set(['.git', '.github', 'mobile', 'tools', 'assets', 'downloads', 'node_modules']);
+// Recorded episodes about a chapter. They discuss it, they do not read it out, and the page says so.
+const EPISODES = {
+  'book/ihya/4/index.html': { src: 'assets/audio/ihya-4.m4a', length: '٢٣ دقيقة', size: '١١ ميجا' },
+};
 let stale = 0;
 
 const at = (rel) => path.join(SITE, rel);
@@ -42,6 +46,15 @@ function write(rel, text) {
   if (!CHECK) fs.writeFileSync(at(rel), text);
 }
 
+const episode = (e, root) => `<!-- reading:start -->
+<section class="tr-ep" aria-labelledby="tr-ep-h">
+<h2 id="tr-ep-h">حلقة عن الباب</h2>
+<p>حوار صوتي يناقش أفكار الباب، وليس قراءة لنصه. ${e.length} · ${e.size}</p>
+<audio controls preload="none" src="${root}${e.src}" aria-labelledby="tr-ep-h"></audio>
+</section>
+<!-- reading:end -->
+`;
+
 const urls = [];
 for (const rel of pages().sort()) {
   let s = fs.readFileSync(at(rel), 'utf8');
@@ -61,6 +74,12 @@ for (const rel of pages().sort()) {
   const tail = `<!-- reading:start --><script src="${root}${js}" defer></script><!-- reading:end -->\n`;
   if (!s.includes('</head>') || !s.includes('</body>')) throw new Error(`${rel}: no head or body`);
   s = s.replace('</head>', () => head + '</head>').replace(/<\/body>(?![\s\S]*<\/body>)/, () => tail + '</body>');
+  const ep = EPISODES[rel];
+  if (ep) {
+    if (!has(ep.src)) throw new Error(`${rel}: ${ep.src} is missing`);
+    if (!s.includes('<div class="prose">')) throw new Error(`${rel}: no place for the episode`);
+    s = s.replace('<div class="prose">', (m) => episode(ep, root) + m);
+  }
   write(rel, s);
   urls.push(url);
 }
